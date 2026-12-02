@@ -26,10 +26,22 @@ Must-Use Plugins are loaded automatically. Do not activate this plugin in the no
 
 ## Configure a website token
 
-Preferred for deployment-managed sites, in `wp-config.php`:
+Generate a unique token for each website:
+
+```sh
+openssl rand -hex 32
+```
+
+Preferred for deployment-managed sites: make the generated value available to the PHP/WordPress process as an environment variable:
+
+```env
+WP_VERSION_MONITOR_TOKEN=your-generated-token
+```
+
+The plugin also supports a `WP_VERSION_MONITOR_TOKEN` constant in `wp-config.php`:
 
 ```php
-define( 'WP_VERSION_MONITOR_TOKEN', 'a-unique-long-random-token-for-this-site' );
+define( 'WP_VERSION_MONITOR_TOKEN', 'your-generated-token' );
 ```
 
 Alternatively, set it in **Settings → WP Version Monitor**. Do not commit any token to Git.
